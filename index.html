@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17130f">
+  <title>Atithi — Indian Dining</title>
+  <meta name="description" content="Atithi brings warm Indian hospitality, seasonal ingredients, and soulful flavors to the table.">
+  <style>
+    :root {
+      --ink: #17130f;
+      --cream: #f3eddf;
+      --paper: #fbf8f1;
+      --saffron: #dca63b;
+      --rust: #9b3d25;
+      --muted: #766f64;
+      --line: rgba(23, 19, 15, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    .announcement {
+      background: var(--rust);
+      color: #fff;
+      text-align: center;
+      padding: 9px 20px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: absolute;
+      z-index: 10;
+      width: 100%;
+      color: #fff;
+    }
+    nav {
+      width: min(1180px, calc(100% - 48px));
+      height: 92px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a, .reservation-link {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover, .reservation-link:hover { color: var(--saffron); }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .reservation-link { justify-self: end; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+
+    .hero {
+      min-height: 720px;
+      height: 88vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(90deg, rgba(23, 19, 15, 0.72) 0%, rgba(23, 19, 15, 0.18) 62%, rgba(23, 19, 15, 0.08) 100%),
+        linear-gradient(135deg, #6c3d20 0%, #b56a32 45%, #3b2418 100%);
+      color: #fff;
+    }
+    .hero-inner {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding-bottom: 88px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--saffron);
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(64px, 8vw, 112px);
+      line-height: 0.86;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+    .hero-copy {
+      max-width: 480px;
+      margin: 28px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 32px;
+      min-height: 50px;
+      padding: 0 24px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: 180ms ease;
+    }
+    .button:hover { background: var(--saffron); transform: translateY(-2px); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 80px;
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 112px 0;
+      align-items: center;
+    }
+    .intro-image {
+      height: 530px;
+      object-fit: cover;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 38%, #dca63b 0 3%, transparent 3.5%),
+        radial-gradient(ellipse at 50% 82%, #7c3523 0 22%, transparent 22.5%),
+        linear-gradient(145deg, #b7a184 0 35%, #6e4d35 35% 62%, #b88c5a 62%);
+    }
+    .intro-image::before,
+    .intro-image::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+    .intro-image::before {
+      width: 210px;
+      height: 210px;
+      left: 18%;
+      top: 18%;
+      background: radial-gradient(circle at 50% 52%, #efe0bd 0 18%, #a64a29 19% 47%, #e6c47a 48% 58%, transparent 59%);
+      box-shadow: 0 18px 45px rgba(23, 19, 15, 0.28);
+    }
+    .intro-image::after {
+      width: 140px;
+      height: 140px;
+      right: 8%;
+      bottom: 12%;
+      border: 12px solid #efe4ce;
+      background: #7a3324;
+      box-shadow: 0 16px 36px rgba(23, 19, 15, 0.24);
+    }
+    .intro-text { max-width: 560px; }
+    .intro-text .eyebrow { color: var(--rust); }
+    .intro-text .eyebrow::before { background: var(--rust); }
+    h2 {
+      margin: 0 0 24px;
+      font-size: clamp(48px, 5vw, 76px);
+      line-height: 0.98;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .intro-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .menu-section {
+      background: var(--ink);
+      color: #fff;
+      padding: 104px 24px;
+    }
+    .menu-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+    .menu-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+    .menu-heading h2 { margin-bottom: 0; }
+    .menu-heading a {
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--saffron);
+      color: var(--saffron);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .dish { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 24px; }
+    .dish-art {
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: #8a4d32;
+    }
+    .dish-art::before {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 18px solid #d7b66b;
+      background: radial-gradient(circle at 35% 35%, #edb94a 0 5%, transparent 6%), #a63c25;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+    }
+    .dish-art.two { background: #b89a67; }
+    .dish-art.two::before {
+      border-color: #ede1c6;
+      background:
+        radial-gradient(circle at 31% 38%, #5d7a3e 0 7%, transparent 8%),
+        radial-gradient(circle at 66% 58%, #cf8b45 0 8%, transparent 9%),
+        #e1c69a;
+    }
+    .dish-art.three { background: #6b2d20; }
+    .dish-art.three::before {
+      width: 230px;
+      height: 150px;
+      border: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 25% 50%, #df7851 0 11%, transparent 12%),
+        radial-gradient(ellipse at 58% 42%, #c7683e 0 13%, transparent 14%),
+        radial-gradient(ellipse at 78% 58%, #e89c65 0 10%, transparent 11%),
+        #8a3d2b;
+      transform: translate(-50%, -50%) rotate(-8deg);
+    }
+    .dish h3 { margin: 20px 0 8px; font-size: 30px; font-weight: 500; }
+    .dish p { margin: 0; color: rgba(255, 255, 255, 0.62); line-height: 1.6; }
+    .dish span { display: block; margin-top: 16px; color: var(--saffron); font-size: 13px; }
+
+    footer {
+      background: var(--cream);
+      padding: 64px 24px 32px;
+    }
+    .footer-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+    }
+    .footer-brand { font-size: 48px; }
+    .footer-column h3 {
+      margin: 0 0 16px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .footer-column p { margin: 7px 0; color: var(--muted); line-height: 1.6; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .announcement { font-size: 10px; }
+      nav { width: calc(100% - 32px); height: 76px; grid-template-columns: 1fr auto; }
+      .nav-links { display: none; }
+      .brand { font-size: 28px; }
+      .reservation-link { font-size: 11px; }
+      .hero { min-height: 620px; height: 82vh; }
+      .hero-inner { width: calc(100% - 32px); padding-bottom: 52px; }
+      h1 { font-size: clamp(58px, 20vw, 82px); }
+      .hero-copy { font-size: 15px; }
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        width: calc(100% - 32px);
+        padding: 72px 0;
+      }
+      .intro-image { height: 420px; }
+      .menu-section { padding: 72px 16px; }
+      .menu-heading { align-items: start; }
+      .menu-grid { grid-template-columns: 1fr; gap: 42px; }
+      .dish-art { height: 280px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Now accepting reservations for the autumn season</div>
+  <header>
+    <nav aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="#story">Our story</a>
+        <a href="#menu">Menu</a>
+      </div>
+      <a class="brand" href="#" aria-label="Atithi home">ATITHI</a>
+      <a class="reservation-link" href="#visit">Reserve a table</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Indian dining · Jaipur</p>
+        <h1>A feast for<br>the senses.</h1>
+        <p class="hero-copy">Season-led Indian cooking, rooted in tradition and shaped by the warmth of a generous table.</p>
+        <a class="button" href="#menu">Explore the menu</a>
+      </div>
+    </section>
+
+    <section class="intro" id="story">
+      <div class="intro-image" role="img" aria-label="Elegant dining table setting"></div>
+      <div class="intro-text">
+        <p class="eyebrow">Our philosophy</p>
+        <h2>Atithi means guest.</h2>
+        <p>In our home, a guest is an honored companion. We cook with the generosity of that tradition—fire, spice, and ingredients chosen with care—then bring each plate to life with a modern touch.</p>
+        <p>Every meal is an invitation to slow down, share, and savor.</p>
+        <a class="button" href="#visit" style="background: var(--ink); color: #fff;">Plan your visit</a>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="menu-inner">
+        <div class="menu-heading">
+          <div>
+            <p class="eyebrow">From our kitchen</p>
+            <h2>Seasonal favorites</h2>
+          </div>
+          <a href="#">View full menu</a>
+        </div>
+        <div class="menu-grid">
+          <article class="dish">
+            <div class="dish-art" role="img" aria-label="Royal Rogan Josh curry"></div>
+            <h3>Royal Rogan Josh</h3>
+            <p>Slow-braised lamb, Kashmir chili, saffron, and tender onions.</p>
+            <span>Signature</span>
+          </article>
+          <article class="dish">
+            <div class="dish-art two" role="img" aria-label="Garden biryani"></div>
+            <h3>Garden Biryani</h3>
+            <p>Fragrant basmati, seasonal vegetables, mint, and warm spices.</p>
+            <span>Vegetarian</span>
+          </article>
+          <article class="dish">
+            <div class="dish-art three" role="img" aria-label="Tandoori chicken"></div>
+            <h3>Tandoori Chicken</h3>
+            <p>Charred over flame, smoked yogurt, citrus, and fresh fenugreek.</p>
+            <span>From the tandoor</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="visit">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#">ATITHI</a>
+        <div class="footer-column">
+          <h3>Visit</h3>
+          <p>18 Palace Road</p>
+          <p>Jaipur, Rajasthan 302001</p>
+        </div>
+        <div class="footer-column">
+          <h3>Hours</h3>
+          <p>Tue–Sun · 12–11 pm</p>
+          <p>Monday · Closed</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Atithi Restaurant</span>
+        <span>Reservations · +91 141 555 0184</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
